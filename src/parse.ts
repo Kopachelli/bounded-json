@@ -211,7 +211,15 @@ class Parser {
       if (this.peek() !== ':') this.fail('Expected : after object key.');
       this.pos++;
       this.ws();
-      obj[key] = this.value(depth + 1);
+      const val = this.value(depth + 1);
+      // "__proto__" assignment mutates the prototype instead of creating an
+      // own property — classic prototype pollution in hand-rolled parsers.
+      // JSON.parse creates an own property; match that.
+      if (key === '__proto__') {
+        Object.defineProperty(obj, key, { value: val, writable: true, enumerable: true, configurable: true });
+      } else {
+        obj[key] = val;
+      }
       this.ws();
       const c = this.peek();
       if (c === ',') {

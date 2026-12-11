@@ -1,6 +1,6 @@
 {
   "name": "bounded-json",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Resource-bounded JSON parsing and validation: depth, node, key, string, and number budgets with typed errors.",
   "keywords": [
     "json",

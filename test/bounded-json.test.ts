@@ -86,3 +86,18 @@ test('assertWithinBudget validates parsed values', () => {
   for (let i = 0; i < 2000; i++) manyKeys[`k${i}`] = i;
   assert.throws(() => assertWithinBudget(manyKeys, { maxKeys: 500 }), BudgetExceededError);
 });
+
+test('__proto__ key creates own property, no prototype pollution', () => {
+  const out = parseBounded('{"__proto__":{"polluted":true},"a":1}') as Record<string, unknown>;
+  assert.equal(Object.prototype.hasOwnProperty.call(out, '__proto__'), true);
+  assert.equal(({} as any).polluted, undefined, 'global Object.prototype must stay clean');
+  // the own property holds the parsed object
+  assert.deepEqual(Object.getOwnPropertyDescriptor(out, '__proto__')?.value, { polluted: true });
+  assert.equal(out.a, 1);
+});
+
+test('constructor and prototype keys parse as normal own properties', () => {
+  const out = parseBounded('{"constructor":1,"prototype":2}') as Record<string, unknown>;
+  assert.equal(out.constructor, 1);
+  assert.equal(out.prototype, 2);
+});

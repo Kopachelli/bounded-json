@@ -55,6 +55,7 @@ All limits are optional and merged over the defaults. Parsing is a small depende
 
 - Budgets bound *structure*, not semantics. A payload within all budgets can still be large in absolute terms — combine with transport-level size limits.
 - `maxNumberDigits` counts digits in the literal; `assertWithinBudget` approximates via `String(value)` since the literal is gone.
+- Keys like `__proto__`, `constructor`, `prototype` can never pollute the prototype chain — output objects are null-prototype or safely assigned regardless of input.
 - Pure TypeScript, zero dependencies, runs in Node and browsers.
 
 ## Development
