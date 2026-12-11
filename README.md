@@ -1,5 +1,7 @@
 # bounded-json
 
+[![npm](https://img.shields.io/npm/v/bounded-json)](https://www.npmjs.com/package/bounded-json) [![minzip](https://img.shields.io/bundlephobia/minzip/bounded-json)](https://bundlephobia.com/package/bounded-json) [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](https://www.npmjs.com/package/bounded-json?activeTab=dependencies)
+
 Resource-bounded JSON parsing and validation. A drop-in `JSON.parse` replacement that refuses adversarial input before it exhausts memory.
 
 > *"Is this input safe to parse — not just in bytes, but in structure?"*
@@ -64,3 +66,10 @@ All limits are optional and merged over the defaults. Parsing is a small depende
 npm install
 npm test
 ```
+
+## Related packages
+
+- [redact-log](https://github.com/Kopachelli/redact-log) — secret redaction for logs
+- [verifiable-log](https://github.com/Kopachelli/verifiable-log) — tamper-evident audit logs
+
+All by the same author; zero dependencies, MIT.
